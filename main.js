@@ -4,7 +4,7 @@ const pokeDesc = document.getElementById('poke-desc');
 const pokeTypes = document.getElementById('poke-types');
 const nextBtn = document.getElementById('next-btn');
 
-async function getRandomPlkemon(){
+async function getRandomPokemon(){
     nextBtn.disabled = true;
     pokeName.innerText = "探しています...";
 
