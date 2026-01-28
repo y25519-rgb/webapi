@@ -11,13 +11,11 @@ async function getRandomPokemon(){
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
         const data = await response.json();
 
-        // 日本語の名前を取得するためだけにSpecies APIを叩く
         const speciesRes = await fetch(data.species.url);
         const speciesData = await speciesRes.json();
         const nameObj = speciesData.names.find(n => n.language.name === "ja-Hrkt");
         const jpName = nameObj ? nameObj.name : data.name;
 
-        // 画像と名前だけを反映
         pokeImg.src = data.sprites.other['official-artwork'].front_default || data.sprites.front_default;
         pokeName.innerText = jpName;
         
