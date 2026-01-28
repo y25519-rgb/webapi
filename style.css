@@ -1,0 +1,71 @@
+/* 全体の設定 */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background: linear-gradient(135deg, #ffde00 0%, #ff0000 100%);
+}
+
+/* カードのデザイン */
+.card {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+    padding: 30px;
+    width: 320px;
+    text-align: center;
+    position: relative;
+}
+
+/* 画像の背景 */
+.img-container {
+    background: #f2f2f2;
+    border-radius: 50%;
+    width: 160px;
+    height: 160px;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 4px solid #3b4cca;
+}
+
+img {
+    width: 140px;
+}
+
+/* 名前と説明文 */
+h1 {
+    color: #3b4cca;
+    margin: 10px 0;
+    font-size: 1.5rem;
+}
+
+#poke-desc {
+    font-size: 0.9rem;
+    color: #444;
+    line-height: 1.6;
+    height: 80px; /* 高さを固定してガタつきを防止 */
+    overflow-y: auto;
+}
+
+/* ボタン */
+button {
+    background: #3b4cca;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+button:hover {
+    background: #2a3990;
+    transform: scale(1.05);
+}
