@@ -8,21 +8,25 @@ async function getRandomPokemon(){
     nextBtn.disabled = true;
     pokeName.innerText = "探しています...";
 
-    try{
-
+    try {
         const id = Math.floor(Math.random() * 1025) + 1;
-
         const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${id}`);
         const data = await response.json();
 
-        // 日本語情報の取得
         const speciesRes = await fetch(data.species.url);
         const speciesData = await speciesRes.json();
 
-        // 日本語の名前を探す
-        const jpName = speciesData.names.find(n => n.language.name === "ja-Hrkt").name;
-        // 日本語の説明文を探す（最新のものを取得）
-        const jpDesc = speciesData.flavor_text_entries.find(e => e.language.name === "ja-Hrkt").flavor_text;
+        // 【修正1】日本語の名前がない場合の対策
+        const nameObj = speciesData.names.find(n => n.language.name === "ja-Hrkt");
+        const jpName = nameObj ? nameObj.name : data.name; // 無ければ英語名を表示
+
+        // 【修正2】日本語の説明文がない場合の対策
+        const descObj = speciesData.flavor_text_entries.find(e => e.language.name === "ja-Hrkt");
+        const jpDesc = descObj ? descObj.flavor_text : "このポケモンの説明文はまだ登録されていません。";
+
+        // 【修正3】タイプの表示も追加（おまけ）
+        const typeNames = data.types.map(t => t.type.name).join(' / ');
+        pokeTypes.innerText = typeNames.toUpperCase();
 
         // 画面に反映
         pokeImg.src = data.sprites.other['official-artwork'].front_default || data.sprites.front_default;
@@ -31,14 +35,11 @@ async function getRandomPokemon(){
         
     } catch (error) {
         pokeName.innerText = "エラーが発生しました";
-        console.error(error);
+        console.error("Error details:", error);
     } finally {
         nextBtn.disabled = false;
     }
 }
 
-// ボタンをクリックした時に実行
 nextBtn.addEventListener('click', getRandomPokemon);
-
-// ページを開いた時にも一回実行
 getRandomPokemon();
