@@ -1,0 +1,3 @@
+function getdistace(position){
+
+}
