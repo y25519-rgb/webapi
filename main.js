@@ -1,5 +1,5 @@
 const pokeName = document.getElementById('poke-name');
-const pokeImg = document.getElementById('plke-img');
+const pokeImg = document.getElementById('poke-img');
 const pokeDesc = document.getElementById('poke-desc');
 const pokeTypes = document.getElementById('poke-types');
 const nextBtn = document.getElementById('next-btn');
