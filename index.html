@@ -1,13 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WEBAPI</title>
+    <title>ポケモン図鑑</title>
 </head>
 <body>
-    <h1>2点間距離を調べる</h1>
-  
+   <div class="card">
+        <div class="img-container">
+            <img id="poke-img" src="" alt="Pokemon">
+        </div>
+        <div id="poke-types" class="types-container"></div>
+        <h1 id="poke-name">Loading...</h1>
+        <p id="poke-desc"></p>
+        <button id="next-btn">次のポケモン！</button>
+    </div>
     
     <script src="main.js"></script>
 </body>
